@@ -19,4 +19,4 @@ steps:
   - '-c'
   - |
       echo "Deploying DAGs..."
-      gsutil cp dags/*.py gs://YOUR_COMPOSER_BUCKET/dags/
+      gsutil cp dags/*.py gs://us-east4-for-testing-3d39a530-bucket/dags/
