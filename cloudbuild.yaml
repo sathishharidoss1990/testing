@@ -1,0 +1,9 @@
+steps:
+- name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+  entrypoint: 'bq'
+  args:
+    - query
+    - --use_legacy_sql=false
+    - |
+      INSERT INTO `project-18d09e32-43ce-4dbe-92c.training_dataset.employee`
+      VALUES (11,'CloudBuildUser','Engineering',95000);
