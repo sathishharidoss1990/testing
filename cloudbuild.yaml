@@ -1,11 +1,22 @@
 steps:
-  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
-    entrypoint: 'bash'
-    args:
-      - '-c'
-      - |
-        for file in scripts/*.sql
-        do
-          echo "Executing $file"
-          bq query --use_legacy_sql=false < "$file"
-        done
+
+# Step 1 - Execute BigQuery SQL Scripts
+- name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+  entrypoint: 'bash'
+  args:
+  - '-c'
+  - |
+      for file in scripts/*.sql
+      do
+        echo "Executing $file"
+        bq query --use_legacy_sql=false < "$file"
+      done
+
+# Step 2 - Deploy DAGs to Composer
+- name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+  entrypoint: 'bash'
+  args:
+  - '-c'
+  - |
+      echo "Deploying DAGs..."
+      gsutil cp dags/*.py gs://YOUR_COMPOSER_BUCKET/dags/
