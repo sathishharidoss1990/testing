@@ -4,4 +4,8 @@ steps:
     args:
       - '-c'
       - |
-        bq query --use_legacy_sql=false < scripts/create_table.sql
+        for file in scripts/*.sql
+        do
+          echo "Executing $file"
+          bq query --use_legacy_sql=false < "$file"
+        done
